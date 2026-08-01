@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="uz" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ruxshonaning shaxsiy web-sayti — ilhomlantiruvchi va estetik portfolio sahifa.">
+    <meta name="keywords" content="Ruxshona, shaxsiy sayt, portfolio, ilhom, go'zallik, premium">
+    <meta name="author" content="Ruxshona">
+    <meta property="og:title" content="Ruxshona | Shaxsiy Premium Sayt">
+    <meta property="og:description" content="Ruxshonaning ilhomlantiruvchi va estetik shaxsiy web-sayti.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uz_UZ">
+    <meta name="theme-color" content="#f8e8f0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ruxshona">
+    <link rel="manifest" href="data:application/json,{}">
+    <title>Ruxshona ✨ | Shaxsiy Premium Sayt</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #fdf6f9;
+            --bg-secondary: #fef9fb;
+            --bg-card: rgba(255, 255, 255, 0.55);
+            --bg-card-hover: rgba(255, 255, 255, 0.78);
+            --text-primary: #3d2c3a;
+            --text-secondary: #6b5b68;
+            --text-muted: #9a8a96;
+            --accent-gold: #c8966c;
+            --accent-pink: #e8b4c4;
+            --accent-lavender: #c9b8d9;
+            --accent-sky: #b4d4e8;
+            --border-subtle: rgba(180, 160, 175, 0.25);
+            --shadow-card: 0 8px 40px rgba(140, 110, 130, 0.12);
+            --shadow-elevated: 0 20px 60px rgba(140, 110, 130, 0.18);
+            --shadow-glow: 0 0 60px rgba(200, 150, 170, 0.2);
+            --glass-blur: blur(18px);
+            --nav-bg: rgba(255, 248, 250, 0.7);
+            --aurora-1: #fce4ec;
+            --aurora-2: #f3e5f5;
+            --aurora-3: #e8eaf6;
+            --aurora-4: #e1f5fe;
+            --gradient-hero: linear-gradient(135deg, #fce4ec 0%, #f8e8f0 25%, #e8dff5 50%, #e0f0fa 75%, #fce4ec 100%);
+            --scrollbar-thumb: #d4b8c8;
+            --scrollbar-track: #fdf6f9;
+        }
+
+        [data-bs-theme="dark"] {
+            --bg-primary: #1a1420;
+            --bg-secondary: #1f1826;
+            --bg-card: rgba(30, 22, 36, 0.6);
+            --bg-card-hover: rgba(35, 26, 42, 0.78);
+            --text-primary: #e8dfe6;
+            --text-secondary: #c4b8c2;
+            --text-muted: #9a8a96;
+            --accent-gold: #d4a87c;
+            --accent-pink: #d490a8;
+            --accent-lavender: #b8a0cc;
+            --accent-sky: #90bcd0;
+            --border-subtle: rgba(180, 150, 170, 0.2);
+            --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.3);
+            --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 60px rgba(180, 130, 160, 0.25);
+            --nav-bg: rgba(26, 20, 32, 0.7);
+            --aurora-1: #2a1a2e;
+            --aurora-2: #1e1a30;
+            --aurora-3: #1a2235;
+            --aurora-4: #1a2830;
+            --gradient-hero: linear-gradient(135deg, #2a1a2e 0%, #1e1a30 25%, #1a2235 50%, #1a2830 75%, #2a1a2e 100%);
+            --scrollbar-thumb: #4a3548;
+            --scrollbar-track: #1a1420;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background 0.6s ease, color 0.6s ease;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ─── Aurora Mesh Background ─── */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.7;
+            background: var(--gradient-hero);
+            background-size: 400% 400%;
+            animation: auroraShift 18s ease-in-out infinite;
+        }
+        .aurora-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 30%, rgba(255, 200, 210, 0.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 60%, rgba(180, 200, 230, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(210, 180, 220, 0.3) 0%, transparent 55%),
+                radial-gradient(ellipse at 30% 70%, rgba(255, 220, 200, 0.25) 0%, transparent 50%);
+            animation: auroraBlobs 14s ease-in-out infinite;
+        }
+        [data-bs-theme="dark"] .aurora-bg::before {
+            background: radial-gradient(ellipse at 20% 30%, rgba(160, 100, 140, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 60%, rgba(80, 110, 150, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(120, 90, 150, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 30% 70%, rgba(140, 100, 120, 0.2) 0%, transparent 50%);
+        }
+        @keyframes auroraShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+        @keyframes auroraBlobs {
+            0%,
+            100% {
+                transform: scale(1) translate(0, 0);
+            }
+            33% {
+                transform: scale(1.08) translate(-2%, 1%);
+            }
+            66% {
+                transform: scale(0.95) translate(1%, -1%);
+            }
+        }
+
+        /* ─── Floating Elements Container ─── */
+        .floating-elements {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .petal,
+        .butterfly,
+        .sparkle-dot {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        .petal {
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(ellipse, #f8c8d8 0%, #e8a8b8 70%, transparent 70%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.7;
+            animation: petalFall linear infinite;
+        }
+        .butterfly {
+            font-size: 22px;
+            animation: butterflyFloat linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+        .sparkle-dot {
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px rgba(255, 215, 180, 0.9);
+            animation: sparkleTwinkle ease-in-out infinite;
+        }
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg) translateX(80px);
+                opacity: 0;
+            }
+        }
+        @keyframes butterflyFloat {
+            0% {
+                transform: translate(0, -5vh) scaleX(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translate(60px, 50vh) scaleX(-1);
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(-30px, 105vh) scaleX(1);
+                opacity: 0;
+            }
+        }
+        @keyframes sparkleTwinkle {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            30% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+            60% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ─── Scroll Progress Bar ─── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-gold), var(--accent-lavender));
+            z-index: 9999;
+            border-radius: 0 4px 4px 0;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 14px rgba(200, 150, 170, 0.5);
+        }
+
+        /* ─── Navbar ─── */
+        .navbar-custom {
+            background: var(--nav-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 10px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+        .navbar-custom.scrolled {
+            box-shadow: var(--shadow-elevated);
+            padding: 6px 0;
+        }
+        .navbar-brand-custom {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold) !important;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .navbar-brand-custom:hover {
+            color: var(--accent-pink) !important;
+        }
+        .nav-link-custom {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 8px 14px !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            color: var(--accent-gold) !important;
+            background: rgba(200, 150, 110, 0.1);
+        }
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-icon-nav {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            backdrop-filter: blur(8px);
+        }
+        .btn-icon-nav:hover {
+            background: var(--bg-card-hover);
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-glow);
+        }
+        .clock-display {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            font-variant-numeric: tabular-nums;
+            font-family: 'Inter', monospace;
+        }
+        .date-display {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        /* ─── Hero Section ─── */
+        .hero-section {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+            line-height: 1.25;
+        }
+        .hero-greeting .emoji {
+            display: inline-block;
+            animation: gentleBounce 2s ease-in-out infinite;
+        }
+        @keyframes gentleBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-14px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            70% {
+                transform: translateY(-7px);
+            }
+        }
+        .hero-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        .btn-kashf {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--accent-gold), #d4a87c);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(200, 150, 110, 0.35);
+            letter-spacing: 0.5px;
+            z-index: 1;
+        }
+        .btn-kashf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(200, 150, 110, 0.5);
+            color: #fff;
+        }
+        .btn-kashf:active {
+            transform: scale(0.96);
+        }
+        .btn-kashf .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: rippleEffect 0.7s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ─── Section Styles ─── */
+        .section-custom {
+            padding: 5rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-gold));
+            border-radius: 3px;
+            margin: 0.8rem auto 2rem;
+        }
+
+        /* ─── Glass Card ─── */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow-card);
+            transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        .glass-card:hover {
+            box-shadow: var(--shadow-elevated);
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(200, 150, 110, 0.3);
+        }
+        .glass-card .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .glass-card:hover .card-icon {
+            transform: scale(1.15) rotate(-5deg);
+        }
+        .glass-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .glass-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ─── Gallery ─── */
+        .gallery-img-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f8e8f0, #e8dff5, #e0f0fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-card);
+        }
+        .gallery-img-wrap:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-elevated);
+        }
+        .gallery-img-wrap .gallery-placeholder {
+            font-size: 3.5rem;
+            opacity: 0.6;
+            transition: all 0.4s ease;
+        }
+        .gallery-img-wrap:hover .gallery-placeholder {
+            opacity: 0.9;
+            transform: scale(1.1);
+        }
+        .gallery-img-wrap .overlay-heart {
+            position: absolute;
+            bottom: 10px;
+            right: 14px;
+            font-size: 1.4rem;
+            opacity: 0;
+            transition: all 0.4s ease;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .gallery-img-wrap:hover .overlay-heart {
+            opacity: 1;
+        }
+
+        /* ─── Lightbox ─── */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-content {
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-elevated);
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+        .lightbox-overlay.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #fff;
+            z-index: 10001;
+            transition: transform 0.3s;
+        }
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ─── Music Player ─── */
+        .music-player-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-play {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-gold));
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(200, 150, 110, 0.35);
+        }
+        .btn-play:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 28px rgba(200, 150, 110, 0.5);
+        }
+        .music-info {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .music-progress {
+            flex: 1;
+            min-width: 120px;
+            height: 5px;
+            border-radius: 5px;
+            background: var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+        .music-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-gold));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* ─── Surprise Section ─── */
+        .surprise-area {
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .surprise-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            text-align: center;
+            max-width: 550px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s ease;
+            margin-top: 1.5rem;
+        }
+        .surprise-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-120px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(900deg);
+                opacity: 0;
+            }
+        }
+        .firework-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: fireworkExplode 1.2s ease-out forwards;
+        }
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--fx), var(--fy)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ─── Toast Notifications ─── */
+        .toast-custom {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 14px 22px;
+            box-shadow: var(--shadow-elevated);
+            color: var(--text-primary);
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            pointer-events: none;
+            font-size: 0.9rem;
+        }
+        .toast-custom.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ─── Scroll To Top ─── */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scroll-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .scroll-top-btn:hover {
+            background: var(--bg-card-hover);
+            color: var(--accent-gold);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        /* ─── Status Indicators ─── */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-dot.online {
+            background: #5cb878;
+            box-shadow: 0 0 8px #5cb878;
+        }
+        .status-dot.offline {
+            background: #e07070;
+            box-shadow: 0 0 8px #e07070;
+        }
+
+        /* ─── Search Modal ─── */
+        .search-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 18vh;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .search-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .search-input-wrap {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.2rem 1.8rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-elevated);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(-30px);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+        .search-modal.active .search-input-wrap {
+            transform: translateY(0);
+        }
+        .search-input-wrap input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .search-input-wrap input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            .hero-greeting {
+                font-size: 2rem;
+            }
+            .hero-quote {
+                font-size: 0.95rem;
+            }
+            .section-custom {
+                padding: 3rem 0.8rem;
+            }
+            .glass-card {
+                padding: 1.4rem 1.2rem;
+            }
+            .navbar-brand-custom {
+                font-size: 1.4rem;
+            }
+            .nav-link-custom {
+                font-size: 0.82rem;
+                padding: 6px 10px !important;
+            }
+            .clock-display {
+                font-size: 0.7rem;
+            }
+            .scroll-top-btn {
+                bottom: 20px;
+                left: 16px;
+                width: 38px;
+                height: 38px;
+            }
+            .toast-custom {
+                bottom: 16px;
+                right: 10px;
+                padding: 10px 16px;
+                font-size: 0.8rem;
+                border-radius: 12px;
+            }
+        }
+        @media (max-width: 576px) {
+            .navbar-nav {
+                gap: 2px;
+            }
+            .nav-link-custom {
+                font-size: 0.7rem;
+                padding: 4px 7px !important;
+                border-radius: 16px;
+            }
+            .hero-section {
+                min-height: 80vh;
+                padding: 1rem;
+            }
+            .btn-kashf {
+                padding: 12px 30px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── Aurora Background ─── -->
+    <div class="aurora-bg"></div>
+
+    <!-- ─── Floating Elements ─── -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- ─── Scroll Progress ─── -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ─── Search Modal ─── -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-input-wrap">
+            <i class="fas fa-search" style="color:var(--text-muted)"></i>
+            <input type="text" id="searchInput" placeholder="Sayt bo'ylab qidirish...">
+            <i class="fas fa-times" style="cursor:pointer;color:var(--text-muted)" onclick="closeSearch()"></i>
+        </div>
+    </div>
+
+    <!-- ─── Lightbox ─── -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content" id="lightboxContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- ─── Navigation ─── -->
+    <nav class="navbar navbar-expand-lg navbar-custom" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand navbar-brand-custom" href="#hero">✨ Ruxshona</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Menyu" style="color:var(--text-primary)">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="#hero">🏠 Bosh sahifa</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">🌸 Men haqimda</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#gallery">📸 Galereya</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#hobbies">🌈 Mashg'ulotlar</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#facts">🌺 Faktlar</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#dreams">💭 Orzular</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#quotes">📖 Iqtiboslar</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#music">🎵 Musiqa</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#goals">🌍 Maqsadlar</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#surprise">🎁 Syurpriz</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <span class="clock-display me-2" id="liveClock">00:00</span>
+                    <span class="date-display me-2 d-none d-md-inline" id="liveDate"></span>
+                    <button class="btn-icon-nav" onclick="openSearch()" title="Qidirish"><i class="fas fa-search"></i></button>
+                    <button class="btn-icon-nav" id="themeToggle" title="Dark/Light Mode"><i class="fas fa-moon"></i></button>
+                    <span class="status-badge d-none d-lg-inline-flex" id="internetStatus">
+                        <span class="status-dot online" id="statusDot"></span> Onlayn
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── Hero Section ─── -->
+    <section class="hero-section" id="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="hero-greeting">
+                <span class="emoji">🌸</span> Assalomu alaykum, <br><span style="color:var(--accent-gold)">Ruxshona</span>!
+            </h1>
+            <p class="hero-quote" id="typewriterText"></p>
+            <button class="btn-kashf" id="btnKashf" onclick="scrollToSection('about')">
+                Kashf etish ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- ─── About Section ─── -->
+    <section class="section-custom" id="about">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🌸 Men haqimda</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="150">Bir necha so'z bilan o'zimni tanishtiraman</p>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">💖</span>
+                        <h5>Samimiylik</h5>
+                        <p>Men har doim ochiqko'ngil va samimiy muloqotni qadrlayman. Atrofimdagilarga iliqlik ulashish menga zavq bag'ishlaydi.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="250">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🌟</span>
+                        <h5>Ijodkorlik</h5>
+                        <p>Yangi g'oyalar, chiroyli narsalar yaratish va dunyoni yanada go'zalroq ko'rishga intilaman.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-right" data-aos-delay="300">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🦋</span>
+                        <h5>Erkinlik</h5>
+                        <p>Qalb erkinligi va o'z yo'limni topish — men uchun eng muhim qadriyatlardan biridir.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left" data-aos-delay="350">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🌺</span>
+                        <h5>Go'zallikni his qilish</h5>
+                        <p>Tabiatdagi, san'atdagi va hayotdagi kichik go'zalliklarni ko'ra olish — mening kuchli tomonim.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Gallery Section ─── -->
+    <section class="section-custom" id="gallery">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">📸 Galereya</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="150">Hayotning chiroyli lahzalari</p>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🌸 Bahor gullari — yangilanish va go\'zallik ramzi')">
+                        <span class="gallery-placeholder">🌸</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🌅 Quyosh botishi — eng sokin va sehrli lahza')">
+                        <span class="gallery-placeholder">🌅</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🦋 Kapalaklar erkinligi — qalbning yengilligi')">
+                        <span class="gallery-placeholder">🦋</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="gallery-img-wrap" onclick="openLightbox('✨ Yulduzli osmon — orzular va ilhom manbai')">
+                        <span class="gallery-placeholder">✨</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🌺 Sevimli gullar — nafislik va beg\'uborlik')">
+                        <span class="gallery-placeholder">🌺</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="gallery-img-wrap" onclick="openLightbox('📖 Kitoblar olami — bilim va xayolot sari sayohat')">
+                        <span class="gallery-placeholder">📖</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🎵 Musiqa sehrlari — ruhiy ozuqa')">
+                        <span class="gallery-placeholder">🎵</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="450">
+                    <div class="gallery-img-wrap" onclick="openLightbox('🌍 Dunyo bo\'ylab orzular — kashfiyotlar sari')">
+                        <span class="gallery-placeholder">🌍</span>
+                        <span class="overlay-heart">❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Hobbies Section ─── -->
+    <section class="section-custom" id="hobbies">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🌈 Sevimli mashg'ulotlar</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">📚</span><h5>Kitob o'qish</h5>
+                        <p>Yangi dunyolar kashf etish va qahramonlar bilan birga yashash.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="180">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🎨</span><h5>Rasm chizish</h5>
+                        <p>Tuyg'ularni ranglar orqali ifoda etish san'ati.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="260">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🎵</span><h5>Musiqa tinglash</h5>
+                        <p>Ohanglar sehriga sho'ng'ib, ruhiy xotirjamlik topish.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="340">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🌿</span><h5>Tabiat sayrlari</h5>
+                        <p>Toza havoda yurish va tabiat go'zalligidan ilhomlanish.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="420">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">✍️</span><h5>Kundalik yozish</h5>
+                        <p>Fikrlar va his-tuyg'ularni qog'ozga tushirish.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="500">
+                    <div class="glass-card text-center">
+                        <span class="card-icon">🍰</span><h5>Shirinliklar tayyorlash</h5>
+                        <p>Mazali desertlar yaratish — bu ham bir san'at!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Fun Facts Section ─── -->
+    <section class="section-custom" id="facts">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🌺 Qiziqarli faktlar</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="row g-4 text-center" id="countersRow">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="glass-card"><span class="card-icon">☕</span><h3 class="counter-num" data-target="1276">0</h3><p>Ichimliklar</p></div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass-card"><span class="card-icon">📖</span><h3 class="counter-num" data-target="84">0</h3><p>O'qilgan kitoblar</p></div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="glass-card"><span class="card-icon">🌸</span><h3 class="counter-num" data-target="3650">0</h3><p>Tabassumlar</p></div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="glass-card"><span class="card-icon">🌟</span><h3 class="counter-num" data-target="512">0</h3><p>Yangi g'oyalar</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Dreams Section ─── -->
+    <section class="section-custom" id="dreams">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">💭 Orzular</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="glass-card"><span class="card-icon">🌍</span><h5>Dunyo bo'ylab sayohat</h5><p>Yangi madaniyatlar, taomlar va manzaralarni kashf etish.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="220">
+                    <div class="glass-card"><span class="card-icon">🎓</span><h5>O'qish va rivojlanish</h5><p>Doimiy o'rganish va yangi ko'nikmalar egallash.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="290">
+                    <div class="glass-card"><span class="card-icon">💡</span><h5>Ijodiy loyihalar</h5><p>O'z qo'llarim bilan chiroyli narsalar yaratish.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Quotes Section ─── -->
+    <section class="section-custom" id="quotes">
+        <div class="container text-center">
+            <h2 class="section-title" data-aos="fade-up">📖 Iqtiboslar</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="glass-card d-inline-block mx-auto" style="max-width:600px" data-aos="fade-up" data-aos-delay="200" id="quoteCard">
+                <p style="font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;line-height:1.7" id="quoteText">
+                    "Har bir insonning o'ziga xos go'zalligi va orzulari bor."
+                </p>
+                <p style="color:var(--accent-gold);font-weight:600;margin-top:0.8rem" id="quoteAuthor">— Anonim</p>
+                <button class="btn-kashf mt-3" style="padding:10px 28px;font-size:0.9rem" onclick="generateQuote()">
+                    <i class="fas fa-sync-alt"></i> Yangi iqtibos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Music Section ─── -->
+    <section class="section-custom" id="music">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🎵 Sevimli musiqa</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="music-player-card mx-auto" style="max-width:550px" data-aos="fade-up" data-aos-delay="200">
+                <button class="btn-play" id="btnPlay" onclick="toggleMusic()"><i class="fas fa-play" id="playIcon"></i></button>
+                <div class="music-info" id="musicTitle">Tinchlantiruvchi ohang ✨</div>
+                <div class="music-progress"><div class="music-progress-fill" id="musicProgressFill"></div></div>
+                <span style="font-size:0.8rem;color:var(--text-muted)" id="musicTime">0:00</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Goals Section ─── -->
+    <section class="section-custom" id="goals">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🌍 Maqsadlar</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="glass-card text-center"><span class="card-icon">🎯</span><h5>Qisqa muddatli</h5><p>Yangi til o'rganish, sport bilan shug'ullanish va har kuni kamida 30 daqiqa kitob o'qish.</p></div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="230">
+                    <div class="glass-card text-center"><span class="card-icon">🚀</span><h5>O'rta muddatli</h5><p>Professional sertifikat olish, chet elga sayohat qilish va o'z blogimni yuritish.</p></div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="310">
+                    <div class="glass-card text-center"><span class="card-icon">🏆</span><h5>Uzoq muddatli</h5><p>O'z sohamda yetakchi bo'lish va butun dunyo bo'ylab ilhomlantiruvchi loyihalar yaratish.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Surprise Section ─── -->
+    <section class="section-custom" id="surprise">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">🎁 Syurpriz</h2>
+            <div class="section-divider" data-aos="fade-up" data-aos-delay="100"></div>
+            <div class="surprise-area" data-aos="fade-up" data-aos-delay="200">
+                <button class="btn-kashf" id="btnSurprise" onclick="triggerSurprise()">
+                    🎀 Sovg'ani ochish
+                </button>
+                <div class="surprise-message" id="surpriseMessage">
+                    «"Ruxshona, tabassuming doimo yuzingni bezab tursin. Har bir yangi kun senga quvonch, ilhom va baxt olib kelsin. Orzularing sari ishonch bilan intil va hech qachon o'zingga bo'lgan ishonchni yo'qotma. 🌸"»
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Footer ─── -->
+    <footer style="text-align:center;padding:2.5rem 1rem;color:var(--text-muted);font-size:0.9rem;position:relative;z-index:1">
+        <p>✨ Ruxshona uchun maxsus yaratilgan premium sahifa ✨</p>
+        <p style="font-size:0.75rem">&copy; <span id="footerYear"></span> | Barcha huquqlar himoyalangan | 💖 Sevgilar bilan</p>
+        <button class="btn-icon-nav d-inline-flex mt-2" onclick="copyLink()" title="Havolani nusxalash" style="width:auto;padding:8px 16px;border-radius:25px;gap:6px">
+            <i class="fas fa-link"></i> Havolani nusxalash
+        </button>
+    </footer>
+
+    <!-- ─── Scroll To Top ─── -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="Yuqoriga">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ─── Toast ─── -->
+    <div class="toast-custom" id="toastNotification"></div>
+
+    <!-- ─── Scripts ─── -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+
+    <script>
+        (function() {
+            // ─── AOS Initialize ───
+            AOS.init({ duration: 800, once: false, offset: 80, easing: 'ease-out-cubic' });
+
+            // ─── DOM Elements ───
+            const body = document.body;
+            const html = document.documentElement;
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const liveClock = document.getElementById('liveClock');
+            const liveDate = document.getElementById('liveDate');
+            const themeToggle = document.getElementById('themeToggle');
+            const searchModal = document.getElementById('searchModal');
+            const searchInput = document.getElementById('searchInput');
+            const lightboxOverlay = document.getElementById('lightboxOverlay');
+            const lightboxContent = document.getElementById('lightboxContent');
+            const toastEl = document.getElementById('toastNotification');
+            const surpriseMessage = document.getElementById('surpriseMessage');
+            const btnSurprise = document.getElementById('btnSurprise');
+            const floatingContainer = document.getElementById('floatingElements');
+            const musicProgressFill = document.getElementById('musicProgressFill');
+            const musicTime = document.getElementById('musicTime');
+            const playIcon = document.getElementById('playIcon');
+            const internetStatus = document.getElementById('internetStatus');
+            const statusDot = document.getElementById('statusDot');
+            const footerYear = document.getElementById('footerYear');
+            const quoteText = document.getElementById('quoteText');
+            const quoteAuthor = document.getElementById('quoteAuthor');
+            const typewriterEl = document.getElementById('typewriterText');
+            const navLinks = document.querySelectorAll('.nav-link-custom');
+            const mainNav = document.getElementById('mainNav');
+
+            // ─── Clock & Date ───
+            function updateClock() {
+                const now = new Date();
+                liveClock.textContent = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit',
+                    second: '2-digit' });
+                if (liveDate) {
+                    liveDate.textContent = now.toLocaleDateString('uz-UZ', { weekday: 'short', day: 'numeric',
+                        month: 'long', year: 'numeric' });
+                }
+                if (footerYear) footerYear.textContent = now.getFullYear();
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // ─── Scroll Progress ───
+            function updateScrollProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                scrollProgress.style.width = progress + '%';
+                if (scrollTop > 400) scrollTopBtn.classList.add('visible');
+                else scrollTopBtn.classList.remove('visible');
+                if (scrollTop > 50) mainNav.classList.add('scrolled');
+                else mainNav.classList.remove('scrolled');
+            }
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+            // ─── Scroll To Top ───
+            window.scrollToTop = function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            window.scrollToSection = function(id) {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            // ─── Theme Toggle ───
+            function setTheme(theme) {
+                html.setAttribute('data-bs-theme', theme);
+                const icon = themeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                    themeToggle.title = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    themeToggle.title = 'Dark Mode';
+                }
+                localStorage.setItem('ruxshona-theme', theme);
+            }
+            themeToggle.addEventListener('click', () => {
+                const current = html.getAttribute('data-bs-theme');
+                setTheme(current === 'dark' ? 'light' : 'dark');
+                showToast(current === 'dark' ? '☀️ Yorug\' rejim yoqildi' : '🌙 Tungi rejim yoqildi');
+            });
+            const savedTheme = localStorage.getItem('ruxshona-theme') || 'light';
+            setTheme(savedTheme);
+
+            // ─── Search ───
+            window.openSearch = function() { searchModal.classList.add('active');
+                setTimeout(() => searchInput.focus(), 200); };
+            window.closeSearch = function() { searchModal.classList.remove('active');
+                searchInput.value = ''; };
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeSearch();
+                if (e.key === 'Enter') {
+                    const query = searchInput.value.trim().toLowerCase();
+                    if (query) {
+                        const sections = document.querySelectorAll('section');
+                        let found = false;
+                        sections.forEach(sec => {
+                            if (sec.textContent.toLowerCase().includes(query) && !found) {
+                                sec.scrollIntoView({ behavior: 'smooth' });
+                                found = true;
+                                showToast('🔍 Topildi: ' + query);
+                            }
+                        });
+                        if (!found) showToast('😔 Hech narsa topilmadi');
+                    }
+                    closeSearch();
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'k') { e.preventDefault();
+                    openSearch(); }
+            });
+
+            // ─── Lightbox ───
+            window.openLightbox = function(text) {
+                lightboxContent.innerHTML =
+                    `<span style="font-size:4rem;display:block;margin-bottom:1rem">✨</span><p style="font-family:'Playfair Display',serif;font-size:1.2rem;line-height:1.7">${text}</p>`;
+                lightboxOverlay.classList.add('active');
+            };
+            window.closeLightbox = function() { lightboxOverlay.classList.remove('active'); };
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+
+            // ─── Toast ───
+            let toastTimer;
+
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+            }
+            window.showToast = showToast;
+
+            // ─── Copy Link ───
+            window.copyLink = function() {
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showToast('📋 Havola nusxalandi!');
+                }).catch(() => showToast('❌ Nusxalashda xatolik'));
+            };
+
+            // ─── Internet Status ───
+            function updateInternetStatus() {
+                if (navigator.onLine) {
+                    statusDot.className = 'status-dot online';
+                    internetStatus.innerHTML =
+                        '<span class="status-dot online"></span> Onlayn';
+                } else {
+                    statusDot.className = 'status-dot offline';
+                    internetStatus.innerHTML =
+                    '<span class="status-dot offline"></span> Oflayn';
+                }
+            }
+            window.addEventListener('online', updateInternetStatus);
+            window.addEventListener('offline', updateInternetStatus);
+            updateInternetStatus();
+
+            // ─── Music Player Simulation ───
+            let musicPlaying = false;
+            let musicProgress = 0;
+            let musicInterval;
+            window.toggleMusic = function() {
+                musicPlaying = !musicPlaying;
+                if (musicPlaying) {
+                    playIcon.className = 'fas fa-pause';
+                    showToast('🎵 Musiqa chalinyapti...');
+                    musicInterval = setInterval(() => {
+                        musicProgress += 0.8;
+                        if (musicProgress >= 100) musicProgress = 0;
+                        musicProgressFill.style.width = musicProgress + '%';
+                        const totalSec = 180;
+                        const currentSec = Math.floor((musicProgress / 100) * totalSec);
+                        const min = Math.floor(currentSec / 60);
+                        const sec = currentSec % 60;
+                        musicTime.textContent = min + ':' + String(sec).padStart(2, '0');
+                    }, 500);
+                } else {
+                    playIcon.className = 'fas fa-play';
+                    clearInterval(musicInterval);
+                    showToast('⏸️ Musiqa to\'xtatildi');
+                }
+            };
+
+            // ─── Quote Generator ───
+            const quotes = [
+                { text: '"Har bir insonning o\'ziga xos go\'zalligi va orzulari bor. Ushbu sahifa ana shu go\'zal fazilatlarni aks ettirish uchun yaratilgan."',
+                    author: '— Anonim' },
+                { text: '"Hayot — bu go\'zal sovg\'a. Har bir nafas yangi imkoniyat, har bir tong yangi umid."',
+                    author: '— Ruxshona' },
+                { text: '"Orzularing sari qadam tashlashdan qo\'rqma. Eng katta yutuqlar jasorat bilan boshlanadi."',
+                    author: '— Ilhom' },
+                { text: '"Tabassuming — dunyodagi eng chiroyli bezak. Uni hech qachon yo\'qotma."', author: '— Sevgili do\'st' },
+                { text: '"Go\'zallik — bu sening qalbingda. Uni dunyoga ko\'rsatishdan tortinma."',
+                author: '— Anonim' },
+                { text: '"Har bir kun yangi imkoniyatlar eshigini ochadi. Faqat kirishga jasorat kerak."',
+                author: '— Motivatsiya' },
+                { text: '"Yulduzlar qanchalik uzoq bo\'lmasin, ularga intilishning o\'zi baxt."', author: '— Donolik' },
+            ];
+            let quoteIndex = 0;
+            window.generateQuote = function() {
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+                const q = quotes[quoteIndex];
+                quoteText.textContent = q.text;
+                quoteAuthor.textContent = q.author;
+                gsap.fromTo('#quoteCard', { scale: 0.94, opacity: 0.5 }, { scale: 1, opacity: 1, duration: 0.5,
+                    ease: 'back.out(1.5)' });
+                showToast('✨ Yangi iqtibos!');
+            };
+
+            // ─── Typewriter Effect ───
+            const typewriterFullText =
+                '«"Har bir insonning o\'ziga xos go\'zalligi va orzulari bor. Ushbu sahifa ana shu go\'zal fazilatlarni aks ettirish uchun yaratilgan."»';
+            let typewriterIndex = 0;
+            let typewriterDeleting = false;
+
+            function typewriterStep() {
+                if (!typewriterDeleting) {
+                    if (typewriterIndex < typewriterFullText.length) {
+                        typewriterEl.textContent = typewriterFullText.substring(0, typewriterIndex + 1);
+                        typewriterIndex++;
+                        setTimeout(typewriterStep, 40 + Math.random() * 30);
+                    } else {
+                        typewriterDeleting = true;
+                        setTimeout(typewriterStep, 2500);
+                    }
+                } else {
+                    if (typewriterIndex > 0) {
+                        typewriterIndex--;
+                        typewriterEl.textContent = typewriterFullText.substring(0, typewriterIndex);
+                        setTimeout(typewriterStep, 18 + Math.random() * 15);
+                    } else {
+                        typewriterDeleting = false;
+                        setTimeout(typewriterStep, 600);
+                    }
+                }
+            }
+            typewriterStep();
+
+            // ─── Counter Animation ───
+            function animateCounters() {
+                const counters = document.querySelectorAll('.counter-num');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+
+                    function update(now) {
+                        const elapsed = now - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        counter.textContent = Math.floor(eased * target);
+                        if (progress < 1) requestAnimationFrame(update);
+                        else counter.textContent = target;
+                    }
+                    requestAnimationFrame(update);
+                });
+            }
+            const countersObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        countersObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            const countersRow = document.getElementById('countersRow');
+            if (countersRow) countersObserver.observe(countersRow);
+
+            // ─── Surprise Effect ───
+            window.triggerSurprise = function() {
+                btnSurprise.disabled = true;
+                btnSurprise.style.opacity = '0.6';
+                btnSurprise.textContent = '🎉 Ochilyapti...';
+
+                // Sparkles
+                for (let i = 0; i < 50; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle-dot';
+                    sparkle.style.cssText = `
+                left:${Math.random()*100}%;
+                top:${Math.random()*100}%;
+                animation-duration:${1+Math.random()*2}s;
+                animation-delay:${Math.random()*1.5}s;
+                width:${3+Math.random()*8}px;
+                height:${3+Math.random()*8}px;
+                background:${['#ffd700','#ffb6c1','#dda0dd','#87ceeb','#fff'][Math.floor(Math.random()*5)]};
+                box-shadow:0 0 ${6+Math.random()*14}px ${2+Math.random()*4}px rgba(255,215,180,0.8);
+              `;
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 3000);
+                }
+
+                // Confetti
+                const colors = ['#ffb6c1', '#ffd700', '#dda0dd', '#87ceeb', '#ff9aa2', '#ffdac1', '#e2f0cb',
+                '#b5ead7'];
+                for (let i = 0; i < 120; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.cssText = `
+                left:${Math.random()*100}%;
+                top:-${20+Math.random()*60}px;
+                width:${6+Math.random()*14}px;
+                height:${6+Math.random()*14}px;
+                background:${colors[Math.floor(Math.random()*colors.length)]};
+                border-radius:${Math.random()>0.5?'50%':'4px'};
+                animation-duration:${2+Math.random()*3.5}s;
+                animation-delay:${Math.random()*0.8}s;
+              `;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4500);
+                }
+
+                // Fireworks
+                for (let f = 0; f < 6; f++) {
+                    setTimeout(() => {
+                        const cx = 25 + Math.random() * 50;
+                        const cy = 20 + Math.random() * 40;
+                        for (let p = 0; p < 40; p++) {
+                            const particle = document.createElement('div');
+                            particle.className = 'firework-burst';
+                            const angle = (p / 40) * Math.PI * 2;
+                            const dist = 50 + Math.random() * 120;
+                            particle.style.cssText = `
+                    left:${cx}%;
+                    top:${cy}%;
+                    --fx:${Math.cos(angle)*dist}px;
+                    --fy:${Math.sin(angle)*dist}px;
+                    background:${colors[Math.floor(Math.random()*colors.length)]};
+                    animation-delay:${Math.random()*0.3}s;
+                    width:${3+Math.random()*7}px;
+                    height:${3+Math.random()*7}px;
+                  `;
+                            document.body.appendChild(particle);
+                            setTimeout(() => particle.remove(), 1600);
+                        }
+                    }, f * 350);
+                }
+
+                // Show message
+                setTimeout(() => {
+                    surpriseMessage.classList.add('visible');
+                    showToast('🎀 Syurpriz ochildi! Siz uchun maxsus! 💖');
+                }, 800);
+
+                // Reset button
+                setTimeout(() => {
+                    btnSurprise.disabled = false;
+                    btnSurprise.style.opacity = '1';
+                    btnSurprise.textContent = '🎀 Sovg\'ani ochish';
+                }, 3500);
+            };
+
+            // ─── Floating Elements Generator ───
+            function createFloatingElements() {
+                // Petals
+                for (let i = 0; i < 22; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.cssText = `
+                left:${Math.random()*100}%;
+                animation-duration:${8+Math.random()*16}s;
+                animation-delay:${Math.random()*14}s;
+                width:${10+Math.random()*20}px;
+                height:${10+Math.random()*20}px;
+                opacity:${0.35+Math.random()*0.45};
+              `;
+                    floatingContainer.appendChild(petal);
+                }
+                // Butterflies
+                const butterflyEmojis = ['🦋', '🦋', '🦋', '🌸', '✨'];
+                for (let i = 0; i < 8; i++) {
+                    const butterfly = document.createElement('div');
+                    butterfly.className = 'butterfly';
+                    butterfly.textContent = butterflyEmojis[Math.floor(Math.random() * butterflyEmojis.length)];
+                    butterfly.style.cssText = `
+                left:${Math.random()*90}%;
+                animation-duration:${12+Math.random()*20}s;
+                animation-delay:${Math.random()*18}s;
+                font-size:${18+Math.random()*26}px;
+              `;
+                    floatingContainer.appendChild(butterfly);
+                }
+                // Sparkles
+                for (let i = 0; i < 30; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle-dot';
+                    sparkle.style.cssText = `
+                left:${Math.random()*100}%;
+                top:${Math.random()*100}%;
+                animation-duration:${1.5+Math.random()*4}s;
+                animation-delay:${Math.random()*5}s;
+              `;
+                    floatingContainer.appendChild(sparkle);
+                }
+            }
+            createFloatingElements();
+
+            // ─── Ripple Effect on Buttons ───
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('.btn-kashf');
+                if (!btn) return;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                btn.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+
+            // ─── Active Nav Link on Scroll ───
+            function updateActiveNav() {
+                const sections = document.querySelectorAll('section[id]');
+                let current = 'hero';
+                sections.forEach(sec => {
+                    const top = sec.getBoundingClientRect().top;
+                    if (top < 200) current = sec.id;
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+                });
+            }
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+            // ─── GSAP Entrance Animation ───
+            gsap.from('.hero-greeting', { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out', delay: 0.3 });
+            gsap.from('.hero-quote', { opacity: 0, y: 25, duration: 1, ease: 'power3.out', delay: 0.7 });
+            gsap.from('.btn-kashf', { opacity: 0, scale: 0.8, duration: 0.8, ease: 'back.out(1.7)', delay: 1.1 });
+
+            // ─── Initialize ───
+            updateScrollProgress();
+            updateActiveNav();
+            console.log('✨ Ruxshona uchun premium sayt tayyor! 🌸');
+            console.log('💡 Ctrl+K bilan qidirishni oching | 🌙 Dark/Light mode tugmasini bosing');
+        })();
+    </script>
+</body>
+  </html>
